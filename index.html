@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECLIPSE — AFTER THE FALL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ===== HUD ===== -->
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
+  <div id="topinfo">
+    <span id="clock">Jour 1 — 08h00</span>
+    <span id="weather"></span>
+    <span id="docs">Documents : 0/7</span>
+  </div>
+  <div id="bars">
+    <div class="bar"><span class="lbl">VIE</span><div class="track"><div id="b-hp" class="fill" style="background:#c0392b"></div></div></div>
+    <div class="bar"><span class="lbl">FAIM</span><div class="track"><div id="b-food" class="fill" style="background:#d68910"></div></div></div>
+    <div class="bar"><span class="lbl">EAU</span><div class="track"><div id="b-water" class="fill" style="background:#2980b9"></div></div></div>
+    <div class="bar"><span class="lbl">TEMP</span><div class="track"><div id="b-temp" class="fill" style="background:#7d6608"></div></div></div>
+    <div class="bar"><span class="lbl">ENDU</span><div class="track"><div id="b-stam" class="fill" style="background:#27ae60"></div></div></div>
+    <div class="bar"><span class="lbl">FATIG</span><div class="track"><div id="b-fat" class="fill" style="background:#8e44ad"></div></div></div>
+  </div>
+  <div id="weapon"></div>
+  <div id="prompt"></div>
+  <div id="objective"></div>
+  <div id="dmg"></div>
+  <div id="cold"></div>
+  <div id="toasts"></div>
+</div>
+
+<!-- ===== INVENTAIRE ===== -->
+<div id="invPanel" class="panel hidden">
+  <h2>SAC À DOS <span class="wt" id="invWeight"></span></h2>
+  <div id="invList"></div>
+  <p class="small">Cliquez sur un aliment pour le consommer. TAB pour fermer.</p>
+</div>
+
+<!-- ===== FABRICATION ===== -->
+<div id="craftPanel" class="panel hidden">
+  <h2>FABRICATION</h2>
+  <div id="craftList"></div>
+  <p class="small">Certaines recettes nécessitent d'être près d'un feu. C pour fermer.</p>
+</div>
+
+<!-- ===== JOURNAL ===== -->
+<div id="journalPanel" class="panel hidden">
+  <h2>JOURNAL</h2>
+  <div id="journalObjectives"></div>
+  <h3>Documents récupérés</h3>
+  <div id="journalNotes"></div>
+  <p class="small">J pour fermer.</p>
+</div>
+
+<!-- ===== LECTEUR DE DOCUMENT ===== -->
+<div id="noteReader" class="overlay hidden">
+  <div class="paper">
+    <h3 id="noteTitle"></h3>
+    <div id="noteText"></div>
+    <p class="small">E ou ÉCHAP pour fermer</p>
+  </div>
+</div>
+
+<!-- ===== MENU PRINCIPAL ===== -->
+<div id="menu" class="overlay">
+  <div class="titlebox">
+    <h1>ECLIPSE</h1>
+    <p class="subtitle">— AFTER THE FALL —</p>
+    <p class="tagline">2097. La Grande Rupture a tout emporté.<br>Ce que HELIX a libéré sous la croûte terrestre est encore là.</p>
+    <button id="btnNew">NOUVELLE PARTIE</button>
+    <button id="btnContinue" class="hidden">CONTINUER</button>
+    <div class="controls">
+      <p><b>ZQSD / Flèches</b> — se déplacer &nbsp;•&nbsp; <b>Souris</b> — regarder</p>
+      <p><b>Maj</b> — courir &nbsp;•&nbsp; <b>Espace</b> — sauter &nbsp;•&nbsp; <b>Clic</b> — attaquer / couper</p>
+      <p><b>E</b> — interagir &nbsp;•&nbsp; <b>F</b> — poser un feu de camp</p>
+      <p><b>TAB</b> — inventaire &nbsp;•&nbsp; <b>C</b> — fabrication &nbsp;•&nbsp; <b>J</b> — journal &nbsp;•&nbsp; <b>M</b> — son</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAUSE ===== -->
+<div id="pause" class="overlay hidden">
+  <div class="titlebox">
+    <h2>PAUSE</h2>
+    <button id="btnResume">REPRENDRE</button>
+    <button id="btnSave">SAUVEGARDER</button>
+    <button id="btnQuit">QUITTER AU MENU</button>
+  </div>
+</div>
+
+<!-- ===== MORT ===== -->
+<div id="death" class="overlay hidden">
+  <div class="titlebox">
+    <h2 class="red">VOUS ÊTES MORT</h2>
+    <p id="deathCause" class="tagline"></p>
+    <button id="btnRespawn">RÉAPPARAÎTRE</button>
+    <button id="btnDeathMenu">MENU PRINCIPAL</button>
+  </div>
+</div>
+
+<!-- ===== FIN ===== -->
+<div id="victory" class="overlay hidden">
+  <div class="titlebox">
+    <h2>PROTOCOLE ÉCLIPSE</h2>
+    <div id="endingText" class="paper" style="max-width:640px"></div>
+    <button id="btnVictoryMenu">MENU PRINCIPAL</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
